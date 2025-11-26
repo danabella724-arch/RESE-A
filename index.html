@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Eye - Encuesta de Satisfacción</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8e1;
+  color: #222;
+  text-align: center;
+}
+header {
+  background: linear-gradient(90deg,#b8860b,#ffd700);
+  padding: 50px;
+  color: white;
+}
+h1 { margin: 0; font-size: 32px; }
+.contenedor {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+label { display: block; margin: 10px 0 5px; font-weight: bold; }
+select, textarea {
+  width: 90%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #b8860b;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+button {
+  background: #b8860b;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: #ffd700; color:#000; }
+#mensaje { margin-top:20px; font-size:18px; color:#b8860b; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Golden Eye</h1>
+<p>Encuesta de Satisfacción</p>
+</header>
+
+<div class="contenedor">
+<h2>¡Queremos tu opinión!</h2>
+<form id="encuesta">
+<label for="satisfaccion">¿Qué tan satisfecho estás con la app?</label>
+<select id="satisfaccion" required>
+  <option value="">Selecciona una opción</option>
+  <option value="Excelente">Excelente</option>
+  <option value="Bueno">Bueno</option>
+  <option value="Regular">Regular</option>
+  <option value="Malo">Malo</option>
+</select>
+
+<label for="comentarios">Comentarios adicionales</label>
+<textarea id="comentarios" rows="4" placeholder="Escribe aquí tus comentarios..."></textarea>
+
+<button type="submit">Enviar</button>
+</form>
+
+<div id="mensaje"></div>
+</div>
+
+<footer style="background:#b8860b; color:white; text-align:center; padding:15px;">© 2025 – Golden Eye</footer>
+
+<script>
+document.getElementById('encuesta').addEventListener('submit', function(e){
+  e.preventDefault();
+  const satisfaccion = document.getElementById('satisfaccion').value;
+  const comentarios = document.getElementById('comentarios').value;
+  
+  // Aquí podrías enviar los datos a un servidor o API si quisieras
+  document.getElementById('mensaje').innerText = "¡Gracias por tu opinión! 😊 Tu valoración: " + satisfaccion;
+  
+  // Limpiar formulario
+  this.reset();
+});
+</script>
+
+</body>
+</html>
